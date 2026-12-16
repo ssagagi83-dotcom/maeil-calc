@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주휴수당 계산기 (2027 최저시급 10,700원) | 매일계산</title><meta name="description" content="주 근무시간과 시급을 넣으면 주휴수당과 주휴수당 포함 월급을 계산합니다. 2026·2027 최저시급 반영.">
+<link rel="stylesheet" href="style.css">
+<!-- ADSENSE_HEAD -->
+</head><body>
+<header><div class="w"><a class="logo" href="index.html">매일계산</a><nav><a href="weekly-holiday-pay.html">주휴수당</a><a href="freelance-tax.html">3.3% 실수령액</a><a href="severance-pay.html">퇴직금</a><a href="annual-leave.html">연차</a><a href="holidays-2027.html">2027 공휴일</a><a href="minimum-wage-2027.html">최저임금표</a><a href="age.html">만 나이</a><a href="dday.html">D-day</a></nav></div></header>
+<main class="w"><h1>주휴수당 계산기</h1>
+<div class="card">
+<label>시급 <select id="preset" onchange="hw.value=this.value||hw.value"><option value="">직접 입력</option><option value="10700">2027년 최저시급 10,700원</option><option value="10320">2026년 최저시급 10,320원</option></select></label>
+<input id="hw" type="number" value="10700" min="0">
+<label>1주 소정근로시간 (시간)</label><input id="hrs" type="number" value="20" min="0" max="68">
+<button onclick="calc()">계산하기</button>
+<div class="result" id="r"></div></div>
+<h2>주휴수당이란</h2>
+<p>근로기준법 제55조에 따라 1주 소정근로일을 개근한 근로자에게 1주에 평균 1회 이상 주는 유급휴일 수당입니다. 1주 소정근로시간이 15시간 이상이어야 받을 수 있습니다(근로기준법 제18조 제3항).</p>
+<h2>계산 방법</h2>
+<p>주휴시간 = (1주 소정근로시간 ÷ 40) × 8시간. 주 40시간 이상이면 8시간으로 고정됩니다. 주휴수당 = 주휴시간 × 시급입니다.</p>
+<table><tr><th>주 근무시간</th><th>주휴시간</th><th>2027 주휴수당(시급 10,700원)</th></tr>
+<tr><td>15시간</td><td>3시간</td><td>32,100원</td></tr><tr><td>20시간</td><td>4시간</td><td>42,800원</td></tr>
+<tr><td>30시간</td><td>6시간</td><td>64,200원</td></tr><tr><td>40시간</td><td>8시간</td><td>85,600원</td></tr></table>
+<h2>월급으로 환산하면</h2>
+<p>한 달은 평균 약 4.345주(365 ÷ 7 ÷ 12)이므로 월 환산시간 = (주 근무시간 + 주휴시간) × 4.345를 반올림한 시간이고, 월 환산액 = 월 환산시간 × 시급입니다. 주 40시간이면 월 209시간이 되어 2027년 최저임금 월 환산액은 2,236,300원입니다.</p>
+<p class="note">최종 확인일: 2026-12-13. 계산 결과는 참고용이며, 실제 금액은 회사 규정·개별 사정에 따라 달라질 수 있습니다.</p>
+</main>
+<footer><div class="w">© 2026 매일계산 · <a href="guides.html">가이드</a> · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></div></footer>
+<script>const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';function calc(){const w=+hw.value,h=+hrs.value;let t='';
+if(h<15){t=`주 ${h}시간은 15시간 미만이라 <span class="red">주휴수당 대상이 아닙니다.</span><br>월 예상 급여: <b>${won(Math.round(h*365/7/12)*w)}</b>`;}
+else{const hh=Math.min(h,40)/40*8;const wk=hh*w;
+t=`주휴시간: ${hh.toFixed(1)}시간<br>1주 주휴수당: <b>${won(wk)}</b><br>주급(근무+주휴): ${won((h+hh)*w)}<br>월 환산 시간: ${Math.round((h+hh)*365/7/12)}시간<br>월 환산 급여(주휴 포함): <b>${won(Math.round((h+hh)*365/7/12)*w)}</b>`;}
+r.innerHTML=t;r.style.display='block';}</script>
+</body></html>

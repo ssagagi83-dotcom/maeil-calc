@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ssagagi83-dotcom.github.io/maeil-calc/sitemap.xml

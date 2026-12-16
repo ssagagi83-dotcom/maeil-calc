@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D-day·날짜 계산기 | 매일계산</title><meta name="description" content="두 날짜 사이 일수, 특정 날짜까지 남은 D-day, 오늘부터 N일 후 날짜를 계산합니다.">
+<link rel="stylesheet" href="style.css">
+<!-- ADSENSE_HEAD -->
+</head><body>
+<header><div class="w"><a class="logo" href="index.html">매일계산</a><nav><a href="weekly-holiday-pay.html">주휴수당</a><a href="freelance-tax.html">3.3% 실수령액</a><a href="severance-pay.html">퇴직금</a><a href="annual-leave.html">연차</a><a href="holidays-2027.html">2027 공휴일</a><a href="minimum-wage-2027.html">최저임금표</a><a href="age.html">만 나이</a><a href="dday.html">D-day</a></nav></div></header>
+<main class="w"><h1>D-day·날짜 계산기</h1>
+<div class="card"><label>시작일</label><input id="a" type="date" value="2027-01-01">
+<label>종료일</label><input id="z" type="date" value="2027-02-07">
+<label>또는 시작일로부터 며칠 후? (선택)</label><input id="n" type="number" placeholder="예: 100">
+<button onclick="calc()">계산하기</button><div class="result" id="r"></div></div>
+<h2>사용 방법</h2>
+<p>시작일과 종료일을 넣으면 두 날짜 사이의 일수와 D-day를 보여줍니다. 시작일을 1일째로 세는 방식(기념일 계산)과 그렇지 않은 방식을 함께 표시합니다. 며칠 후 칸에 숫자를 넣으면 그 날짜를 알려줍니다.</p>
+<p>예: 2027년 1월 1일부터 2027년 설날(2월 7일)까지는 37일 남았습니다.</p>
+<p class="note">최종 확인일: 2026-12-13. 계산 결과는 참고용이며, 실제 금액은 회사 규정·개별 사정에 따라 달라질 수 있습니다.</p>
+</main>
+<footer><div class="w">© 2026 매일계산 · <a href="guides.html">가이드</a> · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></div></footer>
+<script>const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';function calc(){const A=new Date(a.value),Z=new Date(z.value);const d=Math.round((Z-A)/864e5);let t=`두 날짜 차이: <b>${d}일</b> (D-${d})<br>시작일 포함 일수: ${d+1}일`;
+if(n.value){const x=new Date(A);x.setDate(x.getDate()+(+n.value));t+=`<br>${n.value}일 후: <b>${x.getFullYear()}년 ${x.getMonth()+1}월 ${x.getDate()}일</b>`;}
+r.innerHTML=t;r.style.display='block';}</script>
+</body></html>

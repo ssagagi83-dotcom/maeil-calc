@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퇴직금 계산기 | 매일계산</title><meta name="description" content="입사일, 퇴사일, 최근 3개월 급여와 연간 상여금·연차수당으로 법정 퇴직금을 계산합니다.">
+<link rel="stylesheet" href="style.css">
+<!-- ADSENSE_HEAD -->
+</head><body>
+<header><div class="w"><a class="logo" href="index.html">매일계산</a><nav><a href="weekly-holiday-pay.html">주휴수당</a><a href="freelance-tax.html">3.3% 실수령액</a><a href="severance-pay.html">퇴직금</a><a href="annual-leave.html">연차</a><a href="holidays-2027.html">2027 공휴일</a><a href="minimum-wage-2027.html">최저임금표</a><a href="age.html">만 나이</a><a href="dday.html">D-day</a></nav></div></header>
+<main class="w"><h1>퇴직금 계산기</h1>
+<div class="card">
+<label>입사일</label><input id="s" type="date" value="2023-03-02">
+<label>퇴직일 (마지막 근무일의 다음 날)</label><input id="e" type="date" value="2027-01-01">
+<label>퇴직 전 3개월 급여 합계 (세전, 원)</label><input id="p3" type="number" value="9000000">
+<label>최근 1년 상여금 합계 (원)</label><input id="bo" type="number" value="0">
+<label>최근 1년 연차수당 합계 (원)</label><input id="al" type="number" value="0">
+<button onclick="calc()">계산하기</button><div class="result" id="r"></div></div>
+<h2>퇴직금 받는 조건</h2>
+<p>계속근로기간이 1년 이상이고 4주 평균 1주 소정근로시간이 15시간 이상이면 받을 수 있습니다(근로자퇴직급여 보장법 제4조).</p>
+<h2>계산 공식</h2>
+<p>퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365). 1일 평균임금 = 퇴직 전 3개월 임금 총액 ÷ 그 기간의 총 일수입니다(근로기준법 제2조 제1항 제6호). 상여금과 연차수당은 1년치의 3/12를 3개월 임금에 더합니다.</p>
+<p class="note">이 계산기는 퇴직일 직전 3개월의 달력 일수(89~92일)를 사용합니다. 평균임금이 통상임금보다 적으면 통상임금으로 계산해야 하며, 퇴직소득세는 별도입니다.</p>
+<p class="note">최종 확인일: 2026-12-13. 계산 결과는 참고용이며, 실제 금액은 회사 규정·개별 사정에 따라 달라질 수 있습니다.</p>
+</main>
+<footer><div class="w">© 2026 매일계산 · <a href="guides.html">가이드</a> · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></div></footer>
+<script>const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';function calc(){const sd=new Date(s.value),ed=new Date(e.value);const days=Math.round((ed-sd)/864e5);
+if(days<365){r.innerHTML='재직일수 '+days+'일: <span class="red">1년 미만이라 법정 퇴직금 대상이 아닙니다.</span>';r.style.display='block';return;}
+const b=new Date(ed);b.setMonth(b.getMonth()-3);const d3=Math.round((ed-b)/864e5);
+const tot=+p3.value+(+bo.value)*3/12+(+al.value)*3/12;const avg=tot/d3;const sev=avg*30*days/365;
+r.innerHTML=`재직일수: ${days.toLocaleString()}일<br>3개월 일수: ${d3}일<br>1일 평균임금: ${won(avg)}<br>예상 퇴직금(세전): <b>${won(sev)}</b>`;r.style.display='block';}</script>
+</body></html>
