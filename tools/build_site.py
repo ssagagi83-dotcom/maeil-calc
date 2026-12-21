@@ -17,7 +17,7 @@ for fp in sorted(glob.glob(os.path.join(ROOT, "posts", "*.html"))):
 POSTS.sort(key=lambda p: p["date"], reverse=True)
 
 NAV = [("index.html", "홈"), ("weekly-holiday-pay.html", "주휴수당"), ("freelance-tax.html", "3.3% 실수령액"),
-       ("severance-pay.html", "퇴직금"), ("annual-leave.html", "연차"), ("holidays-2027.html", "2027 공휴일"), ("minimum-wage-2027.html", "최저임금표"), ("age.html", "만 나이"), ("dday.html", "D-day")]
+       ("severance-pay.html", "퇴직금"), ("annual-leave.html", "연차"), ("holidays-2027.html", "2027 공휴일"), ("minimum-wage-2027.html", "최저임금표"), ("age.html", "만 나이"), ("dday.html", "D-day"), ("leave-pay.html", "연차수당")]
 
 
 def page(fname, title, desc, body, script=""):
@@ -47,7 +47,8 @@ cards = [("weekly-holiday-pay.html", "주휴수당 계산기", "2027 최저시�
          ("holidays-2027.html", "2027년 공휴일", "대체공휴일·연휴 한눈에"),
          ("minimum-wage-2027.html", "2027 최저임금 월급표", "주 근무시간별 월급"),
          ("age.html", "만 나이 계산기", "생년월일로 만 나이·띠"),
-         ("dday.html", "D-day·날짜 계산기", "남은 날짜·N일 후")]
+         ("dday.html", "D-day·날짜 계산기", "남은 날짜·N일 후"),
+         ("leave-pay.html", "연차수당 계산기", "못 쓴 연차를 돈으로")]
 grid = "".join(f'<a href="{h}"><b>{t}</b><small>{s}</small></a>' for h, t, s in cards)
 page("index.html", "생활·근로 계산기 모음", "주휴수당, 프리랜서 3.3% 실수령액, 퇴직금, 연차, 2027 공휴일을 무료로 계산하세요.",
      f"""<h1>자주 쓰는 생활·근로 계산기</h1>
@@ -215,6 +216,27 @@ page("dday.html", "D-day·날짜 계산기", "두 날짜 사이 일수, 특정 �
      """function calc(){const A=new Date(a.value),Z=new Date(z.value);const d=Math.round((Z-A)/864e5);let t=`두 날짜 차이: <b>${d}일</b> (D-${d})<br>시작일 포함 일수: ${d+1}일`;
 if(n.value){const x=new Date(A);x.setDate(x.getDate()+(+n.value));t+=`<br>${n.value}일 후: <b>${x.getFullYear()}년 ${x.getMonth()+1}월 ${x.getDate()}일</b>`;}
 r.innerHTML=t;r.style.display='block';}""")
+
+# ---------- leave pay
+page("leave-pay.html", "연차수당 계산기 (미사용 연차 수당)",
+     "시급이나 월급, 하루 근로시간, 못 쓴 연차 일수를 넣으면 미사용 연차수당을 계산합니다.",
+     """<h1>연차수당 계산기</h1>
+<div class="card">
+<label>임금 형태</label><select id="tp"><option value="h">시급</option><option value="m">월급(통상임금)</option></select>
+<label>금액 (원)</label><input id="amt" type="number" value="10700" min="0">
+<label>월 소정근로시간 (월급일 때, 주 40시간이면 209)</label><input id="mh" type="number" value="209" min="1">
+<label>1일 소정근로시간</label><input id="dh" type="number" value="8" min="1" max="8">
+<label>못 쓴 연차 일수</label><input id="dd" type="number" value="5" min="0" step="0.5">
+<button onclick="calc()">계산하기</button><div class="result" id="r"></div></div>
+<h2>계산 방법</h2>
+<p>연차수당 = 1일 통상임금 × 미사용 일수입니다. 1일 통상임금은 시간급 통상임금 × 1일 소정근로시간으로 구합니다. 월급제는 월 통상임금을 월 소정근로시간(주 40시간이면 209시간)으로 나눠 시간급을 먼저 구합니다.</p>
+<table><tr><th>예시</th><th>1일 통상임금</th><th>5일분 연차수당</th></tr>
+<tr><td>2027 최저시급 10,700원, 하루 8시간</td><td>85,600원</td><td>428,000원</td></tr>
+<tr><td>월 통상임금 300만 원, 209시간, 하루 8시간</td><td>114,833원</td><td>574,163원</td></tr></table>
+<p>통상임금에는 정기적·일률적으로 주는 기본급과 고정수당이 들어가고, 연장근로수당처럼 실제 일한 만큼 받는 돈은 빠집니다. 회사가 근로기준법 제61조의 사용촉진 절차를 지켰다면 수당 지급 의무가 없을 수 있습니다. 자세한 내용은 <a href="unused-annual-leave-pay.html">미사용 연차수당 가이드</a>를, 연차 일수는 <a href="annual-leave.html">연차 계산기</a>를 참고하세요.</p>""",
+     """function leavePay(tp,amt,mh,dh,dd){const hr=tp==='m'?amt/mh:amt;const day=hr*dh;return{hr,day,pay:day*dd};}
+function calc(){const o=leavePay(tp.value,+amt.value,+mh.value,+dh.value,+dd.value);
+r.innerHTML=`시간급 통상임금: ${won(o.hr)}<br>1일 통상임금: ${won(o.day)}<br>연차수당(${dd.value}일): <b>${won(o.pay)}</b>`;r.style.display='block';}""")
 
 # ---------- posts
 for p in POSTS:
