@@ -5,6 +5,7 @@ OUT = sys.argv[1]
 SITE = "매일계산"
 UPDATED = "2026-12-13"
 SITE_URL = os.environ.get("SITE_URL", "https://ssagagi83-dotcom.github.io/maeil-calc/")
+GSC_VERIFY = ""  # Google Search Console HTML tag content value
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # posts/*.html: first lines "title: ...", "desc: ...", "date: YYYY-MM-DD", then "---", then body HTML
@@ -21,12 +22,13 @@ NAV = [("index.html", "홈"), ("weekly-holiday-pay.html", "주휴수당"), ("fre
 
 
 def page(fname, title, desc, body, script=""):
+    gsc = f'<meta name="google-site-verification" content="{GSC_VERIFY}">\n' if GSC_VERIFY else ""
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV[1:])
     html = f"""<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} | {SITE}</title><meta name="description" content="{desc}">
 <link rel="stylesheet" href="style.css">
-<!-- ADSENSE_HEAD -->
+{gsc}<!-- ADSENSE_HEAD -->
 </head><body>
 <header><div class="w"><a class="logo" href="index.html">{SITE}</a><nav>{nav}</nav></div></header>
 <main class="w">{body}
