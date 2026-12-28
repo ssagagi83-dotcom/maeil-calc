@@ -18,7 +18,7 @@ for fp in sorted(glob.glob(os.path.join(ROOT, "posts", "*.html"))):
 POSTS.sort(key=lambda p: p["date"], reverse=True)
 
 NAV = [("index.html", "홈"), ("weekly-holiday-pay.html", "주휴수당"), ("freelance-tax.html", "3.3% 실수령액"),
-       ("severance-pay.html", "퇴직금"), ("annual-leave.html", "연차"), ("holidays-2027.html", "2027 공휴일"), ("minimum-wage-2027.html", "최저임금표"), ("age.html", "만 나이"), ("dday.html", "D-day"), ("leave-pay.html", "연차수당")]
+       ("severance-pay.html", "퇴직금"), ("annual-leave.html", "연차"), ("holidays-2027.html", "2027 공휴일"), ("minimum-wage-2027.html", "최저임금표"), ("age.html", "만 나이"), ("dday.html", "D-day"), ("leave-pay.html", "연차수당"), ("wage-convert.html", "시급↔월급")]
 
 
 def page(fname, title, desc, body, script=""):
@@ -50,7 +50,8 @@ cards = [("weekly-holiday-pay.html", "주휴수당 계산기", "2027 최저시�
          ("minimum-wage-2027.html", "2027 최저임금 월급표", "주 근무시간별 월급"),
          ("age.html", "만 나이 계산기", "생년월일로 만 나이·띠"),
          ("dday.html", "D-day·날짜 계산기", "남은 날짜·N일 후"),
-         ("leave-pay.html", "연차수당 계산기", "못 쓴 연차를 돈으로")]
+         ("leave-pay.html", "연차수당 계산기", "못 쓴 연차를 돈으로"),
+         ("wage-convert.html", "시급↔월급 변환기", "주휴 포함 월 환산")]
 grid = "".join(f'<a href="{h}"><b>{t}</b><small>{s}</small></a>' for h, t, s in cards)
 page("index.html", "생활·근로 계산기 모음", "주휴수당, 프리랜서 3.3% 실수령액, 퇴직금, 연차, 2027 공휴일을 무료로 계산하세요.",
      f"""<h1>자주 쓰는 생활·근로 계산기</h1>
@@ -239,6 +240,28 @@ page("leave-pay.html", "연차수당 계산기 (미사용 연차 수당)",
      """function leavePay(tp,amt,mh,dh,dd){const hr=tp==='m'?amt/mh:amt;const day=hr*dh;return{hr,day,pay:day*dd};}
 function calc(){const o=leavePay(tp.value,+amt.value,+mh.value,+dh.value,+dd.value);
 r.innerHTML=`시간급 통상임금: ${won(o.hr)}<br>1일 통상임금: ${won(o.day)}<br>연차수당(${dd.value}일): <b>${won(o.pay)}</b>`;r.style.display='block';}""")
+
+# ---------- wage convert
+page("wage-convert.html", "시급 월급 변환기 (주휴수당 포함 환산)",
+     "주 근무시간을 기준으로 시급을 월급으로, 월급을 시급으로 바꿔 계산합니다. 주휴시간 포함 월 환산시간과 2027 최저임금 충족 여부를 함께 보여줍니다.",
+     """<h1>시급 ↔ 월급 변환기</h1>
+<div class="card">
+<label>변환 방향</label><select id="md"><option value="h2m">시급 → 월급</option><option value="m2h">월급 → 시급</option></select>
+<label>금액 (원)</label><input id="amt" type="number" value="10700" min="0">
+<label>1주 소정근로시간 (시간, 법정 최대 40)</label><input id="wh" type="number" value="40" min="1" max="40">
+<button onclick="calc()">계산하기</button><div class="result" id="r"></div></div>
+<h2>계산 방법</h2>
+<p>월 환산시간 = (1주 소정근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12를 반올림한 값입니다. 주휴시간은 주 15시간 이상일 때 (주 근로시간 ÷ 40) × 8시간이고, 40시간 이상이면 8시간입니다. 그래서 주 40시간이면 209시간, 주 20시간이면 104시간이 됩니다.</p>
+<table><tr><th>주 근무시간</th><th>월 환산시간</th><th>2027 최저임금 월급(10,700원)</th></tr>
+<tr><td>40시간</td><td>209시간</td><td>2,236,300원</td></tr>
+<tr><td>30시간</td><td>156시간</td><td>1,669,200원</td></tr>
+<tr><td>20시간</td><td>104시간</td><td>1,112,800원</td></tr>
+<tr><td>14시간(주휴 없음)</td><td>61시간</td><td>652,700원</td></tr></table>
+<p>월급을 시급으로 바꿀 때는 연장·야간수당처럼 소정근로 외에 받는 돈은 빼고 넣으세요. 결과가 2027년 최저시급 10,700원보다 낮다면 <a href="minimum-wage-2027-guide.html">최저임금 정리</a>를 확인하세요. 주휴수당만 따로 보려면 <a href="weekly-holiday-pay.html">주휴수당 계산기</a>를 쓰세요.</p>""",
+     """function monthHours(wh){wh=Math.min(wh,40);const hh=wh>=15?Math.min(wh,40)/40*8:0;return Math.round((wh+hh)*365/7/12);}
+function convert(md,amt,wh){const mh=monthHours(wh);return md==='h2m'?{mh,hr:amt,mo:amt*mh}:{mh,hr:amt/mh,mo:amt};}
+function calc(){const o=convert(md.value,+amt.value,+wh.value);const ok=o.hr>=10700;
+r.innerHTML=`월 환산시간: ${o.mh}시간<br>시급: <b>${won(o.hr)}</b><br>월급: <b>${won(o.mo)}</b><br>2027 최저시급(10,700원) ${ok?'이상':'<b>미달</b>'}`;r.style.display='block';}""")
 
 # ---------- posts
 for p in POSTS:
