@@ -34,7 +34,7 @@ def page(fname, title, desc, body, script=""):
 <main class="w">{body}
 <p class="note">최종 확인일: {UPDATED}. 계산 결과는 참고용이며, 실제 금액은 회사 규정·개별 사정에 따라 달라질 수 있습니다.</p>
 </main>
-<footer><div class="w">© 2026 {SITE} · <a href="guides.html">가이드</a> · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></div></footer>
+<footer><div class="w">© {datetime.date.today().year} {SITE} · <a href="guides.html">가이드</a> · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></div></footer>
 <script>const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';{script}</script>
 </body></html>"""
     with open(os.path.join(OUT, fname), "w", encoding="utf-8") as f:

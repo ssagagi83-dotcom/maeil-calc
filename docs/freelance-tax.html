@@ -18,7 +18,7 @@
 <p>소득세 = 지급액 × 3%, 지방소득세 = 소득세 × 10%이며 각각 10원 미만은 버립니다(국세 등의 끝수계산 규정). 실수령액 = 지급액 − 소득세 − 지방소득세입니다.</p>
 <p class="note">최종 확인일: 2026-12-13. 계산 결과는 참고용이며, 실제 금액은 회사 규정·개별 사정에 따라 달라질 수 있습니다.</p>
 </main>
-<footer><div class="w">© 2026 매일계산 · <a href="guides.html">가이드</a> · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></div></footer>
+<footer><div class="w">© 2027 매일계산 · <a href="guides.html">가이드</a> · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></div></footer>
 <script>const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';function tax(g){const it=Math.floor(g*0.03/10)*10;const lt=Math.floor(it*0.1/10)*10;return[it,lt,g-it-lt];}
 function calc(){const a=+amt.value;let g=a;if(mode.value==='n'){g=Math.ceil(a/0.967);while(tax(g)[2]<a)g++;}
 const[it,lt,net]=tax(g);r.innerHTML=`계약금액(세전): <b>${won(g)}</b><br>소득세(3%): ${won(it)}<br>지방소득세(0.3%): ${won(lt)}<br>실수령액: <b>${won(net)}</b>`;r.style.display='block';}</script>

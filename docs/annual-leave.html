@@ -16,7 +16,7 @@
 <p>상시 5인 미만 사업장은 연차 규정이 적용되지 않습니다. 이 계산기는 입사일 기준이며, 회사가 회계연도 기준으로 운영하면 일수가 달라질 수 있습니다.</p>
 <p class="note">최종 확인일: 2026-12-13. 계산 결과는 참고용이며, 실제 금액은 회사 규정·개별 사정에 따라 달라질 수 있습니다.</p>
 </main>
-<footer><div class="w">© 2026 매일계산 · <a href="guides.html">가이드</a> · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></div></footer>
+<footer><div class="w">© 2027 매일계산 · <a href="guides.html">가이드</a> · <a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의</a></div></footer>
 <script>const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';function calc(){const sd=new Date(s.value),ed=new Date(e.value);let m=(ed.getFullYear()-sd.getFullYear())*12+(ed.getMonth()-sd.getMonth());if(ed.getDate()<sd.getDate())m--;
 const y=Math.floor(m/12);let t;if(y<1){t=`근속 ${m}개월: 지금까지 발생한 연차 <b>${Math.min(m,11)}일</b> (매월 개근 가정)`;}
 else{const n=Math.min(25,15+Math.floor((y-1)/2));t=`근속 ${y}년 ${m%12}개월: 올해 발생 연차 <b>${n}일</b> (직전 1년 출근율 80% 이상 가정)`;}
